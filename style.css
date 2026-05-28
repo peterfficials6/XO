@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(skyblue, black);
+    font-family: Arial, Helvetica, sans-serif;
+    color: whitesmoke;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Status Message */
+.status {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #1a1a2e;
+    transition: all 0.3s;
+}
+
+.status.winner-x {
+    background: #ff6b6b33;
+    color: #ff6b6b;
+    animation: pulse 1s infinite;      /* FIXED: added animation name + duration */
+}
+
+.status.winner-o {                    /* FIXED: letter O, not zero */
+    background: #4ecdc433;
+    color: #4ecdc4;
+    animation: pulse 1s infinite;      /* FIXED: added animation name + duration */
+}
+
+.status.draw {
+    background: #ffd93d33;
+    color: #ffd93d;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* Game Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+    background: #1a1a2e;
+    padding: 15px;
+    border-radius: 16px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #16213e;
+    border-radius: 12px;               /* FIXED: "px" not "ps" */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.cell:hover:not(.taken) {
+    background: #1f3066;
+    transform: scale(1.05);
+}
+
+.cell.taken {
+    cursor: not-allowed;
+}
+
+/* Player X styling - WAS MISSING */
+.cell.x {
+    color: #ff6b6b;
+    text-shadow: 0 0 20px #ff6b6b66;
+}
+
+/* Player O styling */
+.cell.o {
+    color: #4ecdc4;
+    text-shadow: 0 0 20px #4ecdc466;
+}
+
+/* Winning cells animation */
+.cell.win {
+    animation: winPulse 0.5s ease infinite alternate;
+    background: #2d5016;
+}
+
+@keyframes winPulse {                  /* FIXED: "keyframes" not "keyflames" */
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Score Board */
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #1a1a2e;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.score-board span {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* FIXED: lowercase class names to match HTML */
+.btn-primary {
+    background: #e94560;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #971a33;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #533483;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #6b4aa1;
+    transform: translateY(-2px);
+}
+
+/* FIXED: "ai-controls" with hyphen to match HTML */
+.ai-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+}
+
+.ai-controls label {
+    color: #a0a0a0;
+}
+
+.ai-controls select {
+    padding: 8px;
+    border-radius: 6px;
+    background: #16213e;
+    color: #fff;
+    border: 2px solid #0f3460;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
